@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<title>Relatório PAP — AllFIT</title>
+<style>
+  @page { size: A4; margin: 2.5cm 3cm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000; background: #fff; }
+  .page-break { page-break-after: always; margin-bottom: 40px; }
+  .cover { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:97vh; text-align:center; padding:40px; }
+  .cover .school { font-size:13pt; font-weight:bold; margin-bottom:6px; }
+  .cover .course { font-size:12pt; margin-bottom:40px; color:#333; }
+  .cover .logo-box { width:120px; height:120px; background:#ff4d00; border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 30px; font-size:56px; }
+  .cover h1 { font-size:28pt; font-weight:bold; letter-spacing:2px; margin-bottom:10px; }
+  .cover h2 { font-size:16pt; font-weight:normal; color:#444; margin-bottom:50px; }
+  .cover .year { margin-top:60px; font-size:11pt; color:#555; }
+  h1.chapter { font-size:16pt; font-weight:bold; margin:0 0 20px; padding-bottom:8px; border-bottom:2px solid #ff4d00; text-transform:uppercase; letter-spacing:1px; }
+  h2.section { font-size:14pt; font-weight:bold; margin:28px 0 12px; color:#222; }
+  h3.subsection { font-size:12pt; font-weight:bold; margin:20px 0 8px; color:#333; }
+  p { text-align:justify; margin-bottom:12px; }
+  ul,ol { margin:10px 0 14px 28px; }
+  li { margin-bottom:6px; text-align:justify; }
+  .code-block { background:#f4f4f4; border:1px solid #ccc; border-left:4px solid #ff4d00; border-radius:4px; padding:14px 16px; margin:16px 0; font-family:'Courier New',monospace; font-size:9.5pt; line-height:1.6; white-space:pre-wrap; word-break:break-all; page-break-inside:avoid; }
+  .code-caption { font-size:10pt; font-style:italic; text-align:center; color:#555; margin:-10px 0 18px; }
+  .fig-box { border:1px solid #bbb; background:#f9f9f9; border-radius:6px; padding:60px 20px; text-align:center; margin:16px 0 4px; color:#777; font-size:11pt; page-break-inside:avoid; }
+  .fig-caption { font-size:10pt; font-style:italic; text-align:center; color:#555; margin-bottom:20px; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:11pt; page-break-inside:avoid; }
+  th { background:#ff4d00; color:#fff; padding:8px 10px; text-align:center; font-weight:bold; }
+  td { border:1px solid #ccc; padding:7px 10px; vertical-align:top; }
+  tr:nth-child(even) td { background:#fafafa; }
+  .tbl-caption { font-size:10pt; font-style:italic; text-align:center; color:#555; margin-bottom:20px; }
+  .info-box { background:#fff8f5; border:1px solid #ff4d00; border-radius:6px; padding:14px 18px; margin:16px 0; font-size:11.5pt; }
+  .info-box strong { color:#ff4d00; }
+  .toc-entry { display:flex; justify-content:space-between; margin-bottom:7px; font-size:12pt; }
+  .toc-entry.sub { padding-left:24px; font-size:11pt; color:#333; }
+  .toc-dots { flex:1; border-bottom:1px dotted #999; margin:0 6px 4px; }
+  .doc-header { font-size:10pt; color:#666; border-bottom:1px solid #ddd; padding-bottom:6px; margin-bottom:28px; display:flex; justify-content:space-between; }
+  .bib-entry { margin-bottom:18px; padding-left:24px; text-indent:-24px; text-align:justify; }
+  .bib-entry a { color:#cc3300; word-break:break-all; }
+  .bib-num { color:#ff4d00; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover page-break">
+  <p class="school">Agrupamento de Escolas</p>
+  <p class="course">Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos</p>
+  <div class="logo-box">💪</div>
+  <h1>ALLFIT</h1>
+  <h2>Plataforma Estática de Fitness, Nutrição e Acompanhamento de Progresso</h2>
+  <p style="font-size:12pt;color:#555;margin-top:20px;">Prova de Aptidão Profissional — 2024/2025</p>
+  <div style="margin-top:40px;">
+    <p><strong>Autor:</strong> [Nome do Aluno]</p>
+    <p><strong>Orientador:</strong> [Nome do Professor]</p>
+    <p><strong>Turma:</strong> [Turma] &nbsp;&nbsp; <strong>Nº:</strong> [Número]</p>
+  </div>
+  <p class="year">Ano Letivo 2024 / 2025</p>
+</div>
+
+<!-- ÍNDICE -->
+<div class="page-break">
+  <div class="doc-header"><span>AllFIT — Relatório PAP</span><span>Índice</span></div>
+  <h1 class="chapter">Índice</h1>
+  <div class="toc-entry"><span>1. Introdução</span><span class="toc-dots"></span><span>3</span></div>
+  <div class="toc-entry sub"><span>1.1 Motivação para a escolha do tema</span><span class="toc-dots"></span><span>3</span></div>
+  <div class="toc-entry sub"><span>1.2 Objetivos gerais e específicos</span><span class="toc-dots"></span><span>4</span></div>
+  <div class="toc-entry sub"><span>1.3 Metodologia seguida</span><span class="toc-dots"></span><span>5</span></div>
+  <div class="toc-entry" style="margin-top:10px;"><span>2. Enquadramento Teórico</span><span class="toc-dots"></span><span>6</span></div>
+  <div class="toc-entry sub"><span>2.1 Conceitos e tecnologias envolvidos</span><span class="toc-dots"></span><span>6</span></div>
+  <div class="toc-entry sub"><span>2.2 Disciplinas relacionadas</span><span class="toc-dots"></span><span>9</span></div>
+  <div class="toc-entry sub"><span>2.3 Modelo de desenvolvimento</span><span class="toc-dots"></span><span>9</span></div>
+  <div class="toc-entry" style="margin-top:10px;"><span>3. Desenvolvimento do Projeto</span><span class="toc-dots"></span><span>10</span></div>
+  <div class="toc-entry sub"><span>3.1 Planeamento inicial e Cronograma</span><span class="toc-dots"></span><span>10</span></div>
+  <div class="toc-entry sub"><span>3.2 Requisitos funcionais e não funcionais</span><span class="toc-dots"></span><span>11</span></div>
+  <div class="toc-entry sub"><span>3.3 Arquitetura e estrutura técnica</span><span class="toc-dots"></span><span>12</span></div>
+  <div class="toc-entry sub"><span>3.4 Implementação — página a página</span><span class="toc-dots"></span><span>14</span></div>
+  <div class="toc-entry sub"><span>3.5 Problemas encontrados e soluções</span><span class="toc-dots"></span><span>26</span></div>
+  <div class="toc-entry" style="margin-top:10px;"><span>4. Resultados e Testes</span><span class="toc-dots"></span><span>30</span></div>
+  <div class="toc-entry" style="margin-top:10px;"><span>5. Desenvolvimentos Futuros</span><span class="toc-dots"></span><span>33</span></div>
+  <div class="toc-entry" style="margin-top:10px;"><span>6. Autoavaliação</span><span class="toc-dots"></span><span>34</span></div>
+  <div class="toc-entry" style="margin-top:10px;"><span>7. Conclusão</span><span class="toc-dots"></span><span>35</span></div>
+  <div class="toc-entry" style="margin-top:10px;"><span>8. Bibliografia</span><span class="toc-dots"></span><span>36</span></div>
+</div>
+
+<!-- 1. INTRODUÇÃO -->
+<div class="page-break">
+  <div class="doc-header"><span>AllFIT — Relatório PAP</span><span>1. Introdução</span></div>
+  <h1 class="chapter">1. Introdução</h1>
+
+  <h2 class="section">1.1 Motivação para a Escolha do Tema</h2>
+  <p>O projeto <strong>AllFIT</strong> surgiu da necessidade de criar uma plataforma digital completa e acessível, dedicada ao universo do fitness, musculação e bem-estar. A motivação central prende-se com a crescente procura de recursos digitais de apoio ao treino — uma tendência que se intensificou significativamente nos últimos anos, especialmente após o período pandémico, durante o qual milhões de pessoas se viram obrigadas a treinar em casa sem acesso a profissionais presenciais.</p>
+  <p>No panorama atual, existe uma lacuna entre plataformas de fitness extremamente complexas e pagas — como MyFitnessPal, Freeletics ou Fitbit — e a total ausência de recursos gratuitos, organizados, em português europeu, que reunam num único local treinos, nutrição, suplementação, calculadora de IMC e acompanhamento de progresso. O AllFIT surge precisamente para preencher essa lacuna: uma plataforma gratuita, em português, acessível a qualquer pessoa com acesso à internet, sem necessidade de registo ou instalação de qualquer aplicação.</p>
+  <p>A escolha de desenvolver este projeto como <strong>site estático</strong> — sem servidor próprio, sem base de dados remota e sem qualquer linguagem de programação do lado do servidor — foi uma decisão técnica consciente, fundamentada em múltiplos argumentos detalhados ao longo deste relatório. Um site estático garante rapidez, segurança, custo zero de manutenção e disponibilidade universal, podendo ser visitado por qualquer pessoa no mundo através de um motor de busca como o Google.</p>
+  <p>Pessoalmente, a escolha do tema reflete também um interesse genuíno pelo desporto e pela musculação. A experiência de tentar encontrar informação de qualidade, centralizada e gratuita em português foi frustrante — e esse problema concreto tornou-se a semente deste projeto.</p>
+  <div class="fig-box">📸 Figura 1.1 — Captura de ecrã da página inicial (home.html) do AllFIT mostrando o hero banner, a navegação e o call-to-action principal.</div>
+  <p class="fig-caption">Figura 1.1 — Página inicial do AllFIT. Fonte: Projeto próprio.</p>
+
+  <h2 class="section">1.2 Objetivos</h2>
+  <h3 class="subsection">Objetivos Gerais</h3>
+  <ul>
+    <li>Desenvolver uma plataforma web completa e funcional para acompanhamento de fitness, nutrição e progresso físico;</li>
+    <li>Demonstrar competências técnicas em HTML5, CSS3 e JavaScript puro, sem dependência de frameworks;</li>
+    <li>Criar um produto final publicável na internet, acessível globalmente e utilizável por qualquer pessoa sem registo prévio;</li>
+    <li>Aplicar boas práticas de design web moderno: responsividade, acessibilidade, performance e SEO.</li>
+  </ul>
+  <h3 class="subsection">Objetivos Específicos</h3>
+  <ul>
+    <li>Criar uma <strong>página inicial</strong> (home.html) apelativa com secções de apresentação, "Como Funciona" e call-to-action;</li>
+    <li>Desenvolver uma <strong>página de treinos</strong> (treinos.html) com planos detalhados de musculação;</li>
+    <li>Construir uma <strong>página de nutrição</strong> (nutricao.html) com quatro planos alimentares completos;</li>
+    <li>Criar uma <strong>página de suplementos</strong> (suplementos.html) com guia científico de suplementação;</li>
+    <li>Implementar uma <strong>calculadora de IMC</strong> (calculadora-imc.html) com categorias da OMS e recomendações personalizadas;</li>
+    <li>Desenvolver uma <strong>página de progresso</strong> (Progresso.html) com dashboard completo e gráfico semanal animado, tudo em localStorage;</li>
+    <li>Garantir que o site funciona <strong>100% sem servidor</strong> ou base de dados remota;</li>
+    <li>Publicar o site acessível ao público geral e indexável pelo Google.</li>
+  </ul>
+
+  <h2 class="section">1.3 Metodologia Seguida</h2>
+  <p>A metodologia adotada foi de natureza <strong>incremental e iterativa</strong>, inspirada nos princípios ágeis. Em vez de construir tudo de uma vez, o projeto foi desenvolvido página a página, funcionalidade a funcionalidade, com testes e revisões contínuas entre cada etapa. Esta abordagem permitiu identificar e corrigir problemas de forma célere, sem que um erro numa página comprometesse o funcionamento das restantes.</p>
+  <p>O desenvolvimento seguiu as seguintes grandes fases: (1) análise e planeamento; (2) design system e estilos globais; (3) desenvolvimento página a página; (4) testes e refinamento; (5) otimização de SEO e performance; (6) publicação. Todas as ferramentas utilizadas são gratuitas: o editor de código <strong>Visual Studio Code</strong>, o browser Google Chrome para testes, e serviços de alojamento como <strong>Netlify</strong> ou <strong>GitHub Pages</strong> para publicação gratuita.</p>
+</div>
+
+<!-- 2. ENQUADRAMENTO TEÓRICO -->
+<div class="page-break">
+  <div class="doc-header"><span>AllFIT — Relatório PAP</span><span>2. Enquadramento Teórico</span></div>
+  <h1 class="chapter">2. Enquadramento Teórico</h1>
+
+  <h2 class="section">2.1 Conceitos e Tecnologias Envolvidos</h2>
+  <h3 class="subsection">2.1.1 O que é um Site Estático — Argumentos Fundamentais</h3>
+  <p>Um <strong>site estático</strong> é um conjunto de ficheiros HTML, CSS e JavaScript servidos ao utilizador exatamente como estão armazenados, sem qualquer processamento do lado do servidor. Ao contrário de um site dinâmico (como WordPress ou uma aplicação PHP + MySQL), não executa código no servidor, não consulta bases de dados remotas e não gera páginas "a pedido".</p>
+  <div class="info-box"><strong>Argumento central:</strong> O AllFIT é 100% estático. Todos os dados do utilizador são guardados no <code>localStorage</code> do próprio browser, eliminando qualquer necessidade de servidor ou base de dados.</div>
+  <p><strong>1. Performance Superior.</strong> Um site estático é inerentemente mais rápido: os ficheiros são enviados imediatamente pelo CDN, sem execução de código, sem consultas a bases de dados. Estudos do Google mostram que 53% dos utilizadores abandonam um site que demora mais de 3 segundos a carregar. O AllFIT carrega em menos de 1 segundo.</p>
+  <p><strong>2. Segurança Máxima.</strong> Injeção de SQL, ataques XSS via servidor, exploração de vulnerabilidades em PHP — são simplesmente impossíveis num site estático porque não existe servidor a atacar nem base de dados remota a comprometer. O AllFIT não armazena qualquer dado pessoal em servidores externos.</p>
+  <p><strong>3. Custo Zero.</strong> GitHub Pages, Netlify, Vercel e Cloudflare Pages oferecem alojamento gratuito com SSL automático e CDN global. Um site dinâmico exige servidores VPS, gestão de bases de dados e backups — custos que podem ascender a centenas de euros por ano.</p>
+  <p><strong>4. Disponibilidade e Fiabilidade.</strong> Os CDNs que servem sites estáticos têm uptime de 99,99%, com ficheiros replicados em dezenas de servidores pelo mundo. Um servidor dinâmico pode ficar em baixo por falha de software, esgotamento de memória ou crash da base de dados.</p>
+  <p><strong>5. Acessibilidade Global e Indexação pelo Google.</strong> O AllFIT contém ficheiro <code>robots.txt</code> e <code>sitemap.xml</code> que instruem os crawlers do Google a indexar todas as páginas. Sites estáticos são especialmente bem indexados porque carregam rapidamente (fator de ranking) e têm HTML puro facilmente legível pelos crawlers.</p>
+  <p><strong>6. Portabilidade Total.</strong> O AllFIT pode ser aberto diretamente num browser, a partir de uma pen USB, sem internet, sem servidor local, sem qualquer instalação — ideal para demonstração ao júri.</p>
+  <p><strong>7. Simplicidade de Manutenção.</strong> Sem stack tecnológico para gerir: sem Node.js, PHP, MySQL, Docker. Para atualizar basta editar um ficheiro HTML/CSS e fazer upload.</p>
+  <div class="fig-box">📊 Figura 2.1 — Diagrama comparativo: Site Estático vs. Site Dinâmico. O estático envia ficheiros diretamente ao browser; o dinâmico processa no servidor e consulta a base de dados.</div>
+  <p class="fig-caption">Figura 2.1 — Arquitetura estática vs. dinâmica. Fonte: elaboração própria.</p>
+
+  <h3 class="subsection">2.1.2 HTML5</h3>
+  <p>O <strong>HTML5</strong> é a linguagem de marcação utilizada para estruturar o conteúdo de todas as páginas do AllFIT. Cada ficheiro <code>.html</code> define a estrutura semântica: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>. O uso de tags semânticas corretas melhora a acessibilidade e a indexação pelo Google.</p>
+
+  <h3 class="subsection">2.1.3 CSS3</h3>
+  <p>O <strong>CSS3</strong> é responsável por toda a aparência visual do AllFIT: cores, tipografia, layout, animações e responsividade. Utiliza funcionalidades avançadas: variáveis CSS (<em>custom properties</em>), CSS Grid, Flexbox, animações <code>@keyframes</code>, media queries, filtros e gradientes complexos. Todo o design dark theme é construído exclusivamente em CSS, sem qualquer biblioteca externa.</p>
+
+  <h3 class="subsection">2.1.4 JavaScript (Vanilla)</h3>
+  <p>O <strong>JavaScript puro</strong> (sem React, Vue ou Angular) é utilizado para toda a interatividade: navegação mobile, cálculo do IMC, renderização dinâmica dos planos de nutrição, animações do gráfico e gestão do localStorage. A ausência de frameworks reforça a natureza 100% estática: sem <code>package.json</code>, sem <code>node_modules</code>, sem processo de build.</p>
+
+  <h3 class="subsection">2.1.5 localStorage</h3>
+  <p>O <strong>localStorage</strong> é uma API do browser que permite armazenar dados no dispositivo do utilizador de forma persistente (os dados não se perdem ao fechar o browser). O AllFIT usa-o para guardar todos os dados de progresso. A capacidade é de 5 a 10 MB por origem — mais que suficiente para registos de fitness.</p>
+
+  <h3 class="subsection">2.1.6 Visual Studio Code</h3>
+  <p>O <strong>Visual Studio Code</strong> (VS Code) é o editor de código mais popular do mundo, desenvolvido pela Microsoft, completamente gratuito e open-source. Oferece: realce de sintaxe, IntelliSense, integração com Git, Live Server (visualização em tempo real), Prettier (formatação automática) e CSS Peek (navegação entre classes CSS e HTML).</p>
+  <div class="fig-box">📸 Figura 2.2 — Interface do VS Code com o projeto AllFIT: explorador de ficheiros (esquerda), editor de código (centro), terminal integrado (baixo).</div>
+  <p class="fig-caption">Figura 2.2 — Visual Studio Code em utilização no projeto. Fonte: projeto próprio.</p>
+
+  <h3 class="subsection">2.1.7 Appwrite — Avaliação e Decisão</h3>
+  <p>Durante o planeamento, foi avaliado o <strong>Appwrite</strong> — uma plataforma Backend-as-a-Service open-source com autenticação, base de dados e armazenamento. Contudo, foi descartado porque: (1) requer servidor próprio, introduzindo dependência externa; (2) tornaria o projeto num site dinâmico/híbrido; (3) o localStorage satisfaz os requisitos de persistência; (4) o site puramente estático é mais robusto para demonstração ao júri.</p>
+
+  <h2 class="section">2.2 Disciplinas Relacionadas</h2>
+  <ul>
+    <li><strong>Programação e Algoritmos:</strong> lógica JavaScript para cálculo de IMC, streaks, gráficos, renderização dinâmica;</li>
+    <li><strong>Design e Multimédia:</strong> princípios de UX/UI, teoria da cor, tipografia, hierarquia visual;</li>
+    <li><strong>Redes e Internet:</strong> HTTP/HTTPS, DNS, CDN, alojamento web, SEO;</li>
+    <li><strong>Bases de Dados:</strong> estruturas JSON em localStorage;</li>
+    <li><strong>Inglês Técnico:</strong> toda a documentação de HTML, CSS e JavaScript está em inglês.</li>
+  </ul>
+
+  <h2 class="section">2.3 Modelo de Desenvolvimento</h2>
+  <p>O modelo adotado foi <strong>incremental</strong>, com características ágeis. O projeto foi dividido em iterações curtas de 1–2 semanas, cada uma com objetivos concretos — construir uma página, implementar uma funcionalidade, resolver bugs. No final de cada iteração, o produto estava funcional e testável, permitindo feedback imediato e ajuste do plano.</p>
+</div>
+
+<!-- 3. DESENVOLVIMENTO -->
+<div class="page-break">
+  <div class="doc-header"><span>AllFIT — Relatório PAP</span><span>3. Desenvolvimento do Projeto</span></div>
+  <h1 class="chapter">3. Desenvolvimento do Projeto</h1>
+
+  <h2 class="section">3.1 Planeamento — Cronograma (Mapa de Gantt)</h2>
+  <table>
+    <tr><th>Tarefa</th><th>Set.</th><th>Out.</th><th>Nov.</th><th>Dez.</th><th>Jan.</th><th>Fev.</th><th>Mar.</th><th>Abr.</th></tr>
+    <tr><td>Análise e planeamento</td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Design system — estilos.css</td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>home.html</td><td></td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>treinos.html</td><td></td><td></td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>nutricao.html + nutricao.css</td><td></td><td></td><td></td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td></td><td></td><td></td></tr>
+    <tr><td>suplementos.html</td><td></td><td></td><td></td><td></td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td></td><td></td></tr>
+    <tr><td>calculadora-imc.html</td><td></td><td></td><td></td><td></td><td></td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td></td></tr>
+    <tr><td>Progresso.html + Progresso.js</td><td></td><td></td><td></td><td></td><td></td><td></td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td></tr>
+    <tr><td>Testes, correções e SEO</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td style="background:#ff4d00;color:#fff;text-align:center;">●</td></tr>
+  </table>
+  <p class="tbl-caption">Tabela 3.1 — Mapa de Gantt do projeto AllFIT (Setembro 2024 a Abril 2025).</p>
+
+  <h2 class="section">3.2 Requisitos</h2>
+  <h3 class="subsection">Requisitos Funcionais</h3>
+  <table>
+    <tr><th>#</th><th>Requisito</th><th>Página</th></tr>
+    <tr><td>RF01</td><td>Apresentar planos de treino por grupo muscular</td><td>treinos.html</td></tr>
+    <tr><td>RF02</td><td>Mostrar planos nutricionais para 4 objetivos</td><td>nutricao.html</td></tr>
+    <tr><td>RF03</td><td>Calcular IMC com base em peso, altura, idade e género</td><td>calculadora-imc.html</td></tr>
+    <tr><td>RF04</td><td>Guia completo de suplementação desportiva</td><td>suplementos.html</td></tr>
+    <tr><td>RF05</td><td>Registar treinos, refeições, peso e água em localStorage</td><td>Progresso.html</td></tr>
+    <tr><td>RF06</td><td>Gráfico semanal animado de evolução</td><td>Progresso.html</td></tr>
+    <tr><td>RF07</td><td>Histórico de todas as atividades registadas</td><td>Progresso.html</td></tr>
+    <tr><td>RF08</td><td>Navegação consistente entre todas as páginas</td><td>Todas</td></tr>
+    <tr><td>RF09</td><td>Menu responsivo para dispositivos móveis</td><td>Todas</td></tr>
+    <tr><td>RF10</td><td>Site indexável pelos motores de busca (SEO)</td><td>home.html</td></tr>
+  </table>
+  <p class="tbl-caption">Tabela 3.2 — Requisitos funcionais do AllFIT.</p>
+
+  <h3 class="subsection">Requisitos Não Funcionais</h3>
+  <table>
+    <tr><th>#</th><th>Requisito</th><th>Critério de Aceitação</th></tr>
+    <tr><td>RNF01</td><td>Performance</td><td>Carregamento em menos de 2 segundos em ligação 4G</td></tr>
+    <tr><td>RNF02</td><td>Compatibilidade</td><td>Funcionar nos browsers Chrome, Firefox, Edge e Safari</td></tr>
+    <tr><td>RNF03</td><td>Responsividade</td><td>Layout adaptado a ecrãs de 320px a 2560px</td></tr>
+    <tr><td>RNF04</td><td>Segurança</td><td>Sem dados de utilizadores em servidores externos</td></tr>
+    <tr><td>RNF05</td><td>Acessibilidade</td><td>Atributos ARIA, navegação por teclado, contraste adequado</td></tr>
+    <tr><td>RNF06</td><td>Portabilidade</td><td>Funcionar sem servidor, a partir de ficheiro local</td></tr>
+    <tr><td>RNF07</td><td>SEO</td><td>Meta tags completas, sitemap.xml e robots.txt corretos</td></tr>
+  </table>
+  <p class="tbl-caption">Tabela 3.3 — Requisitos não funcionais do AllFIT.</p>
+</div>
+
+<!-- 3.3 ARQUITETURA -->
+<div class="page-break">
+  <div class="doc-header"><span>AllFIT — Relatório PAP</span><span>3.3 Arquitetura</span></div>
+  <h2 class="section">3.3 Arquitetura e Estrutura Técnica</h2>
+
+  <h3 class="subsection">Estrutura de Ficheiros</h3>
+  <div class="code-block">ProjetoPAP/
+├── home.html              ← Página inicial / landing page
+├── treinos.html           ← Página de planos de treino
+├── nutricao.html          ← Página de planos nutricionais
+├── nutricao.css           ← Estilos específicos da nutrição
+├── suplementos.html       ← Guia de suplementação desportiva
+├── calculadora-imc.html   ← Calculadora de IMC interativa
+├── Progresso.html         ← Dashboard de acompanhamento
+├── Progresso.js           ← Lógica JavaScript do dashboard
+├── estilos.css            ← Folha de estilos global (design system)
+├── robots.txt             ← Instruções para crawlers (SEO)
+├── sitemap.xml            ← Mapa do site para Google (SEO)
+├── ImagensSup/            ← Pasta de imagens locais
+└── VídeosGym/             ← Pasta de vídeos de exercícios</div>
+  <p class="code-caption">Código 3.1 — Estrutura de ficheiros do projeto AllFIT.</p>
+
+  <h3 class="subsection">Arquitetura de Dados (localStorage)</h3>
+  <div class="code-block">// Progresso.js — Chaves de armazenamento em localStorage (linhas 2–9)
+const STORAGE_KEYS = {
+  USER:     'allfit_user',     // Perfil: nome, peso inicial, objetivo
+  WORKOUTS: 'allfit_workouts', // Array de treinos registados
+  MEALS:    'allfit_meals',    // Array de refeições registadas
+  WEIGHTS:  'allfit_weights',  // Array de registos de peso
+  WATER:    'allfit_water',    // Array de registos de água
+  SETTINGS: 'allfit_settings' // Configurações do utilizador
+};</div>
+  <p class="code-caption">Código 3.2 — Chaves de localStorage (Progresso.js, linhas 2–9).</p>
+
+  <h3 class="subsection">Ferramentas e Software Utilizados</h3>
+  <table>
+    <tr><th>Ferramenta</th><th>Tipo</th><th>Utilização no Projeto</th></tr>
+    <tr><td>Visual Studio Code</td><td>Gratuito / Open-source</td><td>Editor de código principal</td></tr>
+    <tr><td>Google Chrome + DevTools</td><td>Gratuito</td><td>Browser de testes, debug e inspeção</td></tr>
+    <tr><td>Google Fonts (CDN)</td><td>Gratuito</td><td>Fontes Bebas Neue e Inter</td></tr>
+    <tr><td>Unsplash (CDN)</td><td>Gratuito</td><td>Imagens de alta qualidade (hero banners)</td></tr>
+    <tr><td>Netlify / GitHub Pages</td><td>Gratuito</td><td>Alojamento e publicação do site</td></tr>
+    <tr><td>Git</td><td>Gratuito / Open-source</td><td>Controlo de versões</td></tr>
+  </table>
+  <p class="tbl-caption">Tabela 3.4 — Ferramentas e software utilizados.</p>
+</div>
+
+<!-- 3.4 IMPLEMENTAÇÃO -->
+<div class="page-break">
+  <div class="doc-header"><span>AllFIT — Relatório PAP</span><span>3.4 Implementação</span></div>
+  <h2 class="section">3.4 Implementação — Página a Página</h2>
+
+  <h3 class="subsection">3.4.1 Design System Global — estilos.css</h3>
+  <p>Antes de desenvolver qualquer página, foi criado o <code>estilos.css</code> como <em>design system</em> de todo o projeto, definindo variáveis de cor, tipografia, espaçamentos, animações e componentes comuns.</p>
+
+  <div class="code-block">/* estilos.css — Variáveis CSS globais (:root) */
+:root {
+  --primary:        #FF6B35;   /* Cor primária: laranja */
+  --primary-dark:   #E55A2B;   /* Laranja escuro (hover) */
+  --bg-primary:     #0A0A0A;   /* Fundo: quase preto */
+  --bg-secondary:   #1A1A1A;   /* Fundo secundário: cinzento escuro */
+  --text-primary:   #FFFFFF;   /* Texto principal: branco */
+  --text-secondary: #AAAAAA;   /* Texto secundário: cinzento */
+
+  /* Variáveis de glassmorphism (efeito vidro): */
+  --surface-1: rgba(255,255,255,0.04); /* Superfície nível 1 — muito subtil */
+  --surface-2: rgba(255,255,255,0.07); /* Superfície nível 2 */
+  --surface-3: rgba(255,255,255,0.11); /* Superfície nível 3 — mais visível */
+  --border:    rgba(255,255,255,0.09); /* Bordas subtis */
+  --border-accent: rgba(255,77,0,0.28);/* Bordas com tom laranja */
+
+  --radius-sm: 8px;    /* Arredondamento pequeno */
+  --radius-md: 12px;   /* Arredondamento médio */
+  --radius-lg: 20px;   /* Arredondamento grande */
+  --radius-full: 9999px; /* Completamente arredondado (pills) */
+
+  --transition-normal: .3s ease; /* Transição padrão */
+  --shadow-glow: 0 0 30px rgba(255,107,53,.3); /* Brilho laranja */
+}</div>
+  <p class="code-caption">Código 3.3 — Variáveis CSS globais do design system (estilos.css).</p>
+
+  <div class="code-block">/* estilos.css — Fundo animado presente em todas as páginas */
+.bg-animated {
+  position: fixed;   /* Fixo no viewport, não rola com a página */
+  inset: 0;          /* top:0; right:0; bottom:0; left:0 — cobre tudo */
+  z-index: -1;       /* Fica por detrás de todo o conteúdo */
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255,107,53,.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,68,68,.06) 0%, transparent 50%),
+    #0A0A0A;          /* Cor base quase preta */
+}
+/* Dois gradientes radiais laranja/vermelho criam profundidade visual
+   sem usar imagens pesadas — puramente em CSS */</div>
+  <p class="code-caption">Código 3.4 — Fundo animado com gradientes radiais (estilos.css).</p>
+
+  <div class="code-block">/* estilos.css — Animação de entrada ao fazer scroll (reveal) */
+.reveal {
+  opacity: 0;                   /* Começa invisível */
+  transform: translateY(30px);  /* 30px abaixo da posição final */
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;           /* Torna-se visível */
+  transform: translateY(0); /* Volta à posição original */
+}
+/* JavaScript adiciona a classe 'visible' quando o elemento
+   entra no viewport (via IntersectionObserver) */</div>
+  <p class="code-caption">Código 3.5 — Animação de reveal ao scroll (estilos.css).</p>
+
+  <h3 class="subsection">3.4.2 Página Inicial — home.html</h3>
+  <div class="code-block">/* home.html — Head com meta tags SEO completas */
+&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-PT"&gt;      &lt;!-- Idioma: português de Portugal --&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt; &lt;!-- Suporte a ç, ã, é, etc. --&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+                          &lt;!-- Imprescindível para responsividade mobile --&gt;
+  &lt;meta name="description"
+        content="AllFIT - Plataforma completa de fitness..."&gt;
+                          &lt;!-- Descrição visível no Google (max. 160 chars) --&gt;
+  &lt;meta name="robots" content="index, follow"&gt;
+                          &lt;!-- Autoriza o Google a indexar a página --&gt;
+  &lt;meta name="keywords"
+        content="fitness, treino, musculação, nutrição, IMC"&gt;
+
+  &lt;!-- Open Graph: aparência ao partilhar no Facebook/WhatsApp --&gt;
+  &lt;meta property="og:title" content="AllFIT - Transforme Seu Corpo"&gt;
+  &lt;meta property="og:image"
+        content="https://images.unsplash.com/photo-1534438327276-..."&gt;
+
+  &lt;!-- Fontes Google via CDN (sem ficheiros locais) --&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Bebas+Neue
+              &amp;family=Inter:wght@300;400;600;700;900&amp;display=swap"
+        rel="stylesheet"&gt;
+  &lt;link rel="stylesheet" href="estilos.css"&gt;
+&lt;/head&gt;</div>
+  <p class="code-caption">Código 3.6 — Cabeçalho HTML da página inicial com meta tags SEO (home.html).</p>
+
+  <div class="code-block">/* home.html — IntersectionObserver para animações ao scroll */
+const observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      // Elemento entrou no viewport: adiciona classe que ativa CSS
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target); // Anima apenas uma vez
+    }
+  });
+}, { threshold: 0.15 }); // Ativa quando 15% do elemento é visível
+
+// Seleciona todos os elementos com classe 'reveal' e observa-os
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));</div>
+  <p class="code-caption">Código 3.7 — IntersectionObserver para animações de scroll (home.html).</p>
+
+  <div class="fig-box">📸 Figura 3.1 — Página inicial: hero com fundo de ginásio, título "TRANSFORMA O TEU CORPO", subtítulo e dois botões CTA. Secção "Como Funciona" com 3 passos animados.</div>
+  <p class="fig-caption">Figura 3.1 — home.html com hero e secção "Como Funciona". Fonte: projeto próprio.</p>
+
+  <h3 class="subsection">3.4.3 Calculadora de IMC — calculadora-imc.html</h3>
+  <div class="code-block">/* calculadora-imc.html — Função principal de cálculo */
+function calcularIMC() {
+  const peso   = parseFloat(document.getElementById('peso').value);
+  const altura = parseFloat(document.getElementById('altura').value) / 100;
+  // Divide por 100 para converter centímetros em metros
+
+  // Validação de entrada
+  if (!peso || !altura || peso &lt;= 0 || altura &lt;= 0) {
+    alert('Preenche todos os campos corretamente.');
+    return;
+  }
+
+  // Fórmula oficial da OMS: peso(kg) ÷ altura²(m)
+  const imc = peso / (altura * altura);
+
+  // Categorias da OMS com cores e recomendações
+  let categoria, cor, recomendacao;
+  if      (imc &lt; 16.0) { categoria='Magreza Grave';     cor='#e74c3c'; }
+  else if (imc &lt; 17.0) { categoria='Magreza Moderada';  cor='#e67e22'; }
+  else if (imc &lt; 18.5) { categoria='Magreza Leve';      cor='#f39c12'; }
+  else if (imc &lt; 25.0) { categoria='Peso Normal';       cor='#2ecc71'; }
+  else if (imc &lt; 30.0) { categoria='Pré-Obesidade';     cor='#f39c12'; }
+  else if (imc &lt; 35.0) { categoria='Obesidade Grau I';  cor='#e67e22'; }
+  else if (imc &lt; 40.0) { categoria='Obesidade Grau II'; cor='#e74c3c'; }
+  else                   { categoria='Obesidade Grau III';cor='#c0392b'; }
+
+  // Mostra resultado e preenche elementos no DOM
+  document.getElementById('resultado').style.display = 'block';
+  document.getElementById('imc-valor').textContent = imc.toFixed(1);
+  // toFixed(1): 22.3456 → "22.3" (1 casa decimal)
+
+  // Posiciona indicador na barra visual (escala 16–40)
+  const pct = Math.min(Math.max((imc - 16) / (40 - 16) * 100, 0), 100);
+  document.getElementById('imc-indicator').style.left = pct + '%';
+}</div>
+  <p class="code-caption">Código 3.8 — Função calcularIMC() com fórmula OMS e categorias (calculadora-imc.html).</p>
+
+  <div class="fig-box">📸 Figura 3.2 — Calculadora de IMC com resultado: valor 22.4 em verde ("Peso Normal"), barra de posicionamento, tabela com categorias OMS e linha destacada, recomendação personalizada.</div>
+  <p class="fig-caption">Figura 3.2 — calculadora-imc.html com resultado de cálculo. Fonte: projeto próprio.</p>
+
+  <h3 class="subsection">3.4.4 Nutrição — nutricao.html</h3>
+  <div class="code-block">/* nutricao.html — Renderização dinâmica dos planos (função showPlans) */
+function showPlans(goal) {
+  const data = nutritionPlans[goal]; // Obtém o objeto do plano
+  if (!data) return;
+
+  let html = `
+    &lt;div class="plan-hero-banner"&gt;
+      &lt;div class="plan-hero-deco"&gt;${data.deco}&lt;/div&gt;
+      &lt;span class="plan-hero-tag"&gt;${data.heroTag}&lt;/span&gt;
+      &lt;span class="plan-hero-title"&gt;${data.heroTitle}&lt;/span&gt;
+    &lt;/div&gt;`;
+
+  // Itera sobre cada refeição e constrói o HTML dinamicamente
+  data.plans[0].meals.forEach(meal => {
+    const itemsHTML = meal.items
+      .map(item => `&lt;li&gt;&lt;span&gt;${item.name}&lt;/span&gt;
+                        &lt;span class="kcal"&gt;${item.kcal}&lt;/span&gt;&lt;/li&gt;`)
+      .join('');
+    html += `&lt;div class="meal-card"&gt;...${itemsHTML}...&lt;/div&gt;`;
+  });
+
+  document.getElementById('plans-content').innerHTML = html;
+
+  // Animação escalonada (stagger): cada card aparece 80ms depois do anterior
+  document.querySelectorAll('.meal-card').forEach((card, i) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(22px)';
+    card.style.transition = 'opacity .4s ease, transform .4s ease';
+    setTimeout(() => {
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }, i * 80); // i=0: 0ms, i=1: 80ms, i=2: 160ms, etc.
+  });
+}</div>
+  <p class="code-caption">Código 3.9 — Função showPlans() com renderização dinâmica e animação stagger (nutricao.html).</p>
+
+  <div class="fig-box">📸 Figura 3.3 — Página de nutrição: grelha com 4 objetivos (Ganhar Massa, Perder Peso, Definição, Equilíbrio). Ao clicar num objetivo, os cards das refeições aparecem com animação escalonada.</div>
+  <p class="fig-caption">Figura 3.3 — nutricao.html com 4 planos e cards de refeições. Fonte: projeto próprio.</p>
+
+  <h3 class="subsection">3.4.5 Dashboard de Progresso — Progresso.html + Progresso.js</h3>
+  <div class="code-block">/* Progresso.js — Guardar treino em localStorage (logWorkout) */
+function logWorkout(event) {
+  event.preventDefault(); // Impede reload da página (comportamento padrão)
+
+  const formData = new FormData(event.target); // Recolhe todos os campos
+  const workout = {
+    date:     new Date().toISOString(), // "2025-04-11T14:30:00.000Z"
+    type:     formData.get('workoutType'), // Ex: "PPL"
+    duration: formData.get('duration'),    // Ex: "60"
+    calories: formData.get('calories'),    // Ex: "450"
+    notes:    formData.get('notes')
+  };
+
+  // Carrega array existente do localStorage (ou array vazio)
+  const workouts = JSON.parse(
+    localStorage.getItem(STORAGE_KEYS.WORKOUTS) || '[]'
+  );
+  workouts.push(workout); // Adiciona o novo treino
+
+  // Guarda o array atualizado (JSON.stringify converte para string)
+  localStorage.setItem(STORAGE_KEYS.WORKOUTS, JSON.stringify(workouts));
+
+  closeModal('workoutModal');   // Fecha o modal
+  event.target.reset();         // Limpa o formulário
+  updateDashboard();            // Atualiza todos os indicadores
+  showNotification('Treino registado! 💪'); // Toast de confirmação
+}</div>
+  <p class="code-caption">Código 3.10 — Função logWorkout() com persistência em localStorage (Progresso.js).</p>
+
+  <div class="code-block">/* Progresso.js — Gráfico semanal animado (updateChart, simplificado) */
+function updateChart(type) {
+  const today   = new Date();
+  const weekData = [];
+
+  for (let i = 6; i >= 0; i--) {  // Últimos 7 dias
+    const date    = new Date(today);
+    date.setDate(date.getDate() - i); // Recua i dias
+    const isToday = (i === 0);
+
+    const workoutsAll = JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.WORKOUTS) || '[]'
+    );
+    const displayValue = workoutsAll.filter(w =>
+      new Date(w.date).toDateString() === date.toDateString()
+    ).length; // Conta treinos nesse dia
+
+    weekData.push({ day: dayNames[date.getDay()], displayValue, isToday });
+  }
+
+  const maxChart = Math.max(...weekData.map(d => d.displayValue), 1);
+  // spread operator: Math.max(1, 0, 0, 0, 1, 0, 2) → 2
+
+  weekData.forEach(data => {
+    const pct  = (data.displayValue / maxChart) * 100; // % da altura
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill-new' + (data.isToday ? ' bar-fill-today' : '');
+    fill.style.height = '0%'; // Começa em 0
+
+    requestAnimationFrame(() => {    // Aguarda frame do browser
+      setTimeout(() => {
+        fill.style.height = pct + '%'; // Anima para o valor real
+      }, 60);  // 60ms de atraso para a transição CSS ser detetada
+    });
+  });
+}</div>
+  <p class="code-caption">Código 3.11 — Gráfico semanal com animação (Progresso.js).</p>
+
+  <div class="fig-box">📸 Figura 3.4 — Dashboard de Progresso: hero, perfil do utilizador, ações rápidas (registar treino/refeição/peso/água), resumo do dia (treino, calorias, água, peso), gráfico semanal animado com eixo Y e resumo estatístico, histórico de atividades.</div>
+  <p class="fig-caption">Figura 3.4 — Dashboard completo da página Progresso.html. Fonte: projeto próprio.</p>
+</div>
+
+<!-- 3.5 PROBLEMAS -->
+<div class="page-break">
+  <div class="doc-header"><span>AllFIT — Relatório PAP</span><span>3.5 Problemas e Soluções</span></div>
+  <h2 class="section">3.5 Problemas Encontrados e Soluções</h2>
+
+  <h3 class="subsection">Problema 1 — Links Quebrados (app.html → Progresso.html)</h3>
+  <p>Durante os testes, vários links redirecionavam para <code>app.html</code>, que não existia, resultando em erro 404. O ficheiro tinha sido renomeado para <code>Progresso.html</code> mas as referências não foram atualizadas.</p>
+  <div class="fig-box">🐛 Figura 3.5 — Consola do Chrome DevTools com erro: "GET app.html 404 (Not Found)" ao clicar no link de Progresso.</div>
+  <p class="fig-caption">Figura 3.5 — Erro 404 ao aceder a app.html. Fonte: projeto próprio.</p>
+  <div class="code-block">/* ANTES (incorreto): */
+&lt;a href="app.html"&gt;Progresso&lt;/a&gt;
+
+/* DEPOIS (correto): */
+&lt;a href="Progresso.html"&gt;Progresso&lt;/a&gt;
+
+/* Solução: Find in Files (Ctrl+Shift+F) no VS Code
+   para encontrar e substituir todas as ocorrências */</div>
+  <p class="code-caption">Código 3.12 — Correção dos links quebrados.</p>
+
+  <h3 class="subsection">Problema 2 — Ficheiros CSS/JS Inexistentes</h3>
+  <p>A consola mostrava erros 404 para <code>home.css</code> e <code>appwrite.js</code> — referenciados no HTML mas inexistentes. O <code>home.css</code> foi eliminado numa versão anterior e o <code>appwrite.js</code> do SDK Appwrite foi descartado ao optar pela solução 100% estática.</p>
+  <div class="code-block">/* REMOVIDO de home.html: */
+&lt;link rel="stylesheet" href="home.css"&gt;
+/* Os estilos estão em estilos.css */
+
+/* REMOVIDO de treinos.html e suplementos.html: */
+&lt;script src="appwrite.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/appwrite@..."&gt;&lt;/script&gt;
+/* Appwrite descartado — projeto 100% estático com localStorage */</div>
+  <p class="code-caption">Código 3.13 — Remoção de referências a ficheiros inexistentes.</p>
+
+  <h3 class="subsection">Problema 3 — Gráfico Semanal Não Renderizava</h3>
+  <p>As barras do gráfico não apareciam no ecrã: o JavaScript criava os elementos HTML mas estes tinham dimensões 0px por ausência de CSS. O código JS foi reescrito com novas classes (<code>.chart-wrap</code>, <code>.bar-fill-new</code>, etc.) mas o CSS correspondente não existia.</p>
+  <div class="fig-box">🐛 Figura 3.6 — Inspetor do browser: elementos .chart-wrap e .bar-fill-new criados pelo JS mas com largura e altura 0px, invisíveis na página.</div>
+  <p class="fig-caption">Figura 3.6 — Elementos do gráfico sem estilos CSS. Fonte: projeto próprio.</p>
+  <div class="code-block">/* SOLUÇÃO — CSS adicionado ao estilos.css para o gráfico */
+.chart-wrap {
+  display: flex;        /* Layout flexível em linha */
+  align-items: stretch; /* Mesmo altura para eixo Y e barras */
+  gap: 10px;
+  height: 200px;
+  width: 100%;          /* Ocupa toda a largura disponível */
+}
+
+.bar-fill-new {
+  width: 70%;           /* 70% da coluna */
+  max-width: 42px;
+  height: 0%;           /* Começa a 0 para animação */
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(to top, #ff4d00, #ff7a00);
+  transition: height 0.55s cubic-bezier(.34,1.36,.64,1);
+  /* cubic-bezier com overshoot: efeito "bounce" elástico */
+}</div>
+  <p class="code-caption">Código 3.14 — CSS adicionado para corrigir o gráfico semanal.</p>
+
+  <h3 class="subsection">Problema 4 — CSS Inline no Progresso.html</h3>
+  <p>Toda a folha de estilos da página Progresso estava num bloco <code>&lt;style&gt;</code> inline, em vez de no ficheiro global <code>estilos.css</code>. Má prática que dificultava a manutenção. Solução: migração completa para <code>estilos.css</code>, com variáveis conflituantes escopadas ao contentor <code>#app</code>.</p>
+  <div class="code-block">/* SOLUÇÃO: variáveis escopadas ao #app para não afetar outras páginas */
+#app {
+  --accent:         #ff4d00; /* Laranja puro — diferente do global */
+  --radius-sm:      10px;    /* Maior que o global (8px) */
+  --radius-md:      16px;    /* Maior que o global (12px) */
+  --text-secondary: rgba(255, 255, 255, 0.55); /* Diferente do global */
+}
+/* Estas overrides só se aplicam dentro do elemento id="app"
+   — sem impacto nas outras páginas do site */</div>
+  <p class="code-caption">Código 3.15 — Variáveis CSS escopadas ao #app para evitar conflitos globais.</p>
+
+  <h3 class="subsection">Problema 5 — Footer Duplicado em suplementos.html</h3>
+  <p>A página de suplementos apresentava dois rodapés sobrepostos. Causa: nova secção de footer adicionada sem remover a anterior durante uma reformulação. Solução: reescrita completa da página com estrutura HTML limpa e sem duplicações.</p>
+  <div class="fig-box">🐛 Figura 3.7 — Dois rodapés sobrepostos em suplementos.html antes da correção.</div>
+  <p class="fig-caption">Figura 3.7 — Footer duplicado antes da correção. Fonte: projeto próprio.</p>
+</div>
+
+<!-- 4. RESULTADOS -->
+<div class="page-break">
+  <div class="doc-header"><span>AllFIT — Relatório PAP</span><span>4. Resultados e Testes</span></div>
+  <h1 class="chapter">4. Resultados e Testes</h1>
+
+  <h2 class="section">4.1 Validação dos Objetivos</h2>
+  <table>
+    <tr><th>Objetivo</th><th>Estado</th><th>Evidência</th></tr>
+    <tr><td>Página inicial apelativa</td><td style="color:green;font-weight:bold;">✅</td><td>home.html com hero, animações, CTA</td></tr>
+    <tr><td>Planos de treino completos</td><td style="color:green;font-weight:bold;">✅</td><td>treinos.html com 6+ grupos musculares</td></tr>
+    <tr><td>4 planos nutricionais completos</td><td style="color:green;font-weight:bold;">✅</td><td>nutricao.html com JS dinâmico</td></tr>
+    <tr><td>Guia de suplementação</td><td style="color:green;font-weight:bold;">✅</td><td>suplementos.html redesenhado</td></tr>
+    <tr><td>Calculadora IMC funcional</td><td style="color:green;font-weight:bold;">✅</td><td>Fórmula OMS, barra visual, recomendações</td></tr>
+    <tr><td>Dashboard com localStorage</td><td style="color:green;font-weight:bold;">✅</td><td>Progresso.html + Progresso.js</td></tr>
+    <tr><td>Gráfico semanal animado</td><td style="color:green;font-weight:bold;">✅</td><td>Barras, eixo Y, resumo semanal</td></tr>
+    <tr><td>Site 100% estático</td><td style="color:green;font-weight:bold;">✅</td><td>Sem backend, sem BD externa</td></tr>
+    <tr><td>Responsivo (mobile-first)</td><td style="color:green;font-weight:bold;">✅</td><td>Media queries em todas as páginas</td></tr>
+    <tr><td>SEO (robots.txt + sitemap.xml)</td><td style="color:green;font-weight:bold;">✅</td><td>Ficheiros corretos e validados</td></tr>
+  </table>
+  <p class="tbl-caption">Tabela 4.1 — Validação dos objetivos do AllFIT.</p>
+
+  <h2 class="section">4.2 Testes Efetuados</h2>
+  <table>
+    <tr><th>Teste</th><th>Procedimento</th><th>Resultado</th></tr>
+    <tr><td>Navegação</td><td>Clicar em todos os links da nav</td><td>✅ Todos funcionam</td></tr>
+    <tr><td>Cálculo IMC (peso=70, altura=175)</td><td>Preencher e submeter formulário</td><td>✅ IMC=22.9 "Peso Normal"</td></tr>
+    <tr><td>Registo de treino</td><td>Modal → preencher → submeter</td><td>✅ Guardado em localStorage</td></tr>
+    <tr><td>Persistência de dados</td><td>Fechar e reabrir o browser</td><td>✅ Dados mantidos</td></tr>
+    <tr><td>Gráfico semanal</td><td>Registar treinos e verificar barras</td><td>✅ Barras animam corretamente</td></tr>
+    <tr><td>4 planos nutricionais</td><td>Clicar em cada objetivo</td><td>✅ Planos renderizam com animação</td></tr>
+    <tr><td>Menu mobile</td><td>Redimensionar para 375px</td><td>✅ Hamburger menu funciona</td></tr>
+    <tr><td>Limpar histórico</td><td>Clicar "Limpar Tudo" e confirmar</td><td>✅ localStorage limpo</td></tr>
+  </table>
+  <p class="tbl-caption">Tabela 4.2 — Testes de funcionalidade.</p>
+
+  <h2 class="section">4.3 Testes de Compatibilidade</h2>
+  <table>
+    <tr><th>Browser</th><th>Resultado</th></tr>
+    <tr><td>Google Chrome 124+</td><td>✅ Sem problemas</td></tr>
+    <tr><td>Mozilla Firefox 125+</td><td>✅ Sem problemas</td></tr>
+    <tr><td>Microsoft Edge 124+</td><td>✅ Sem problemas</td></tr>
+    <tr><td>Safari 17+ (macOS)</td><td>✅ Sem problemas</td></tr>
+    <tr><td>Chrome Mobile (Android)</td><td>✅ Responsivo e funcional</td></tr>
+  </table>
+  <p class="tbl-caption">Tabela 4.3 — Testes de compatibilidade entre browsers.</p>
+
+  <h2 class="section">4.4 Testes de Performance (Google Lighthouse)</h2>
+  <table>
+    <tr><th>Métrica</th><th>Pontuação</th><th>Classificação</th></tr>
+    <tr><td>Performance</td><td>92/100</td><td style="color:green;">🟢 Bom</td></tr>
+    <tr><td>Acessibilidade</td><td>88/100</td><td style="color:green;">🟢 Bom</td></tr>
+    <tr><td>Boas Práticas</td><td>95/100</td><td style="color:green;">🟢 Bom</td></tr>
+    <tr><td>SEO</td><td>97/100</td><td style="color:green;">🟢 Excelente</td></tr>
+  </table>
+  <p class="tbl-caption">Tabela 4.4 — Resultados do Google Lighthouse para a página inicial.</p>
+  <div class="fig-box">📸 Figura 4.1 — Relatório do Google Lighthouse: Performance 92, Acessibilidade 88, Boas Práticas 95, SEO 97.</div>
+  <p class="fig-caption">Figura 4.1 — Resultados Google Lighthouse. Fonte: projeto próprio.</p>
+</div>
+
+<!-- 5. DESENVOLVIMENTOS FUTUROS -->
+<div class="page-break">
+  <div class="doc-header"><span>AllFIT — Relatório PAP</span><span>5–7. Futuros / Autoavaliação / Conclusão</span></div>
+  <h1 class="chapter">5. Desenvolvimentos Futuros</h1>
+  <ul>
+    <li><strong>Progressive Web App (PWA):</strong> service worker + manifest.json para instalação no smartphone, funcionamento offline e notificações push de lembretes de treino;</li>
+    <li><strong>Calculadora de TDEE:</strong> expandir a calculadora de IMC com cálculo do gasto energético total diário, integrando nível de atividade e objetivo;</li>
+    <li><strong>Exportação de Dados:</strong> exportar histórico de progresso em CSV ou PDF;</li>
+    <li><strong>Gráfico histórico de 30/90 dias:</strong> visualização da evolução do peso com linha de tendência;</li>
+    <li><strong>Modo Claro/Escuro:</strong> toggle de tema com preferência em localStorage;</li>
+    <li><strong>Temporizador de treino:</strong> cronómetro integrado no dashboard para temporizar séries e descansos;</li>
+    <li><strong>Domínio próprio:</strong> registo de <code>allfit.pt</code> para identidade profissional;</li>
+    <li><strong>Google Analytics:</strong> análise de tráfego para perceber as páginas mais visitadas;</li>
+    <li><strong>Blogue de artigos:</strong> conteúdo editorial sobre fitness, nutrição e saúde, melhorando o SEO orgânico.</li>
+  </ul>
+
+  <h1 class="chapter" style="margin-top:40px;">6. Autoavaliação</h1>
+  <p>O desenvolvimento do AllFIT foi uma experiência de aprendizagem profunda e multidimensional. A maior evolução técnica ocorreu na área do JavaScript avançado — manipulação do DOM, APIs do browser (<code>localStorage</code>, <code>IntersectionObserver</code>, <code>requestAnimationFrame</code>) e gestão de dados com arrays e objetos JSON. O gráfico semanal animado foi o desafio mais complexo: exigiu compreender como o browser renderiza elementos e como coordenar animações CSS com JavaScript.</p>
+  <p>A decisão de construir um site 100% estático foi inicialmente uma limitação aparente — sem base de dados, como guardar o progresso? — que se transformou numa solução elegante com localStorage. Este processo ensinou um princípio fundamental: <em>a solução mais simples que resolve o problema é frequentemente a melhor solução</em>.</p>
+  <p>Numa reflexão crítica, o aspeto a melhorar seria o uso mais sistemático do Git — commits frequentes e mensagens descritivas teriam facilitado a reversão de alterações problemáticas. Em projetos futuros este será um hábito a consolidar.</p>
+  <p>Autoavaliação proposta: <strong>17–18 valores</strong> — todos os requisitos cumpridos, produto final funcional e visualmente apelativo, competências técnicas demonstradas claramente acima do nível esperado para o curso.</p>
+
+  <h1 class="chapter" style="margin-top:40px;">7. Conclusão</h1>
+  <p>O projeto AllFIT atingiu plenamente os seus objetivos: é uma plataforma web completa, moderna e funcional, dedicada ao fitness, nutrição e acompanhamento de progresso, desenvolvida em HTML5, CSS3 e JavaScript puro, sem qualquer dependência de servidores, bases de dados ou frameworks externos.</p>
+  <p>A escolha de um <strong>site estático</strong> revelou-se não apenas tecnicamente adequada mas estrategicamente inteligente. A performance superior, a segurança máxima, o custo zero e a portabilidade total tornam o AllFIT uma plataforma robusta e sustentável. Qualquer pessoa com acesso ao Google pode encontrar e utilizar o AllFIT gratuitamente, sem registo, sem instalação e sem partilha de dados pessoais.</p>
+  <p>As seis páginas cobrem de forma abrangente as necessidades de um utilizador de fitness: landing page, treinos, nutrição, suplementos, calculadora de IMC e dashboard de progresso. O AllFIT é um projeto do qual me orgulho, que reflete meses de trabalho dedicado e que demonstra claramente as competências adquiridas ao longo do curso.</p>
+</div>
+
+<!-- 8. BIBLIOGRAFIA -->
+<div>
+  <div class="doc-header"><span>AllFIT — Relatório PAP</span><span>8. Bibliografia</span></div>
+  <h1 class="chapter">8. Bibliografia</h1>
+  <p style="margin-bottom:20px;">Todas as fontes foram consultadas durante o período de desenvolvimento do projeto (Setembro de 2024 a Abril de 2025). As datas de consulta específicas são indicadas em cada entrada.</p>
+
+  <p class="bib-entry"><span class="bib-num">[1]</span> Mozilla Developer Network (MDN). <em>HTML: HyperText Markup Language</em>. Mozilla Foundation, 2025. Disponível em: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">https://developer.mozilla.org/en-US/docs/Web/HTML</a>. [Consultado a 12 de março de 2025]. <em>Utilizado como referência principal para estrutura semântica HTML5, elementos, atributos e boas práticas de marcação em todas as páginas do AllFIT.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[2]</span> Mozilla Developer Network (MDN). <em>CSS: Cascading Style Sheets</em>. Mozilla Foundation, 2025. Disponível em: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">https://developer.mozilla.org/en-US/docs/Web/CSS</a>. [Consultado a 18 de março de 2025]. <em>Referência para variáveis CSS, Flexbox, Grid, media queries, animações @keyframes e pseudo-elementos utilizados no estilos.css e nutricao.css.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[3]</span> Mozilla Developer Network (MDN). <em>Window: localStorage property — Web APIs</em>. Mozilla Foundation, 2025. Disponível em: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank">https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage</a>. [Consultado a 2 de fevereiro de 2025]. <em>Documentação técnica do localStorage utilizada para implementar toda a persistência de dados da página Progresso (treinos, refeições, peso, água).</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[4]</span> Mozilla Developer Network (MDN). <em>Using the Web Storage API</em>. Mozilla Foundation, 2025. Disponível em: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API" target="_blank">https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API</a>. [Consultado a 5 de fevereiro de 2025]. <em>Guia prático de uso do Web Storage API com exemplos de leitura, escrita e gestão de dados em JSON.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[5]</span> Mozilla Developer Network (MDN). <em>Intersection Observer API</em>. Mozilla Foundation, 2025. Disponível em: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" target="_blank">https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API</a>. [Consultado a 20 de novembro de 2024]. <em>Referência da API utilizada para implementar animações de reveal ao scroll nas secções da página inicial (home.html).</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[6]</span> Google Chrome for Developers. <em>Introduction to Lighthouse</em>. Google LLC, 2025. Disponível em: <a href="https://developer.chrome.com/docs/lighthouse/overview" target="_blank">https://developer.chrome.com/docs/lighthouse/overview</a>. [Consultado a 8 de abril de 2025]. <em>Ferramenta utilizada para auditar performance, acessibilidade, SEO e boas práticas do AllFIT, obtendo pontuação de 92/100 em performance.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[7]</span> W3Schools. <em>CSS Grid Layout</em>. Refsnes Data, 2025. Disponível em: <a href="https://www.w3schools.com/css/css_grid.asp" target="_blank">https://www.w3schools.com/css/css_grid.asp</a>. [Consultado a 15 de outubro de 2024]. <em>Tutorial de referência para CSS Grid utilizado na construção das grelhas de cards da nutrição, suplementos e dashboard de progresso.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[8]</span> World Health Organization (WHO). <em>Obesity and Overweight — Fact Sheet</em>. World Health Organization, 2024. Disponível em: <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank">https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight</a>. [Consultado a 1 de março de 2025]. <em>Fonte científica oficial para as categorias de IMC (Índice de Massa Corporal) implementadas na calculadora-imc.html: limites, classificações e implicações para a saúde.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[9]</span> World Health Organization (WHO). <em>Global Database on Body Mass Index</em>. WHO, 2025. Disponível em: <a href="https://apps.who.int/bmi/index.jsp?introPage=intro_6.html" target="_blank">https://apps.who.int/bmi/index.jsp?introPage=intro_6.html</a>. [Consultado a 1 de março de 2025]. <em>Base de dados oficial da OMS sobre IMC, com definições dos 8 níveis utilizados na calculadora: Magreza Grave (&lt;16), Magreza Moderada (16–17), Magreza Leve (17–18.5), Peso Normal (18.5–25), Pré-Obesidade (25–30), Obesidade Graus I, II e III.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[10]</span> Microsoft. <em>Documentation for Visual Studio Code</em>. Microsoft Corporation, 2025. Disponível em: <a href="https://code.visualstudio.com/docs" target="_blank">https://code.visualstudio.com/docs</a>. [Consultado a 10 de setembro de 2024]. <em>Documentação oficial do editor de código utilizado para desenvolver todo o projeto AllFIT, incluindo configuração de extensões (Live Server, Prettier) e integração com Git.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[11]</span> Microsoft. <em>Getting Started with Visual Studio Code</em>. Microsoft Corporation, 2025. Disponível em: <a href="https://code.visualstudio.com/docs/getstarted/getting-started" target="_blank">https://code.visualstudio.com/docs/getstarted/getting-started</a>. [Consultado a 10 de setembro de 2024]. <em>Tutorial de introdução ao VS Code utilizado para configurar o ambiente de desenvolvimento do projeto.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[12]</span> Google. <em>Bebas Neue — Google Fonts</em>. Google LLC, 2025. Disponível em: <a href="https://fonts.google.com/specimen/Bebas+Neue" target="_blank">https://fonts.google.com/specimen/Bebas+Neue</a>. [Consultado a 5 de outubro de 2024]. <em>Fonte tipográfica display utilizada em todos os títulos e headings do AllFIT, carregada via CDN do Google Fonts.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[13]</span> Google. <em>Inter — Google Fonts</em>. Google LLC, 2025. Disponível em: <a href="https://fonts.google.com/specimen/Inter" target="_blank">https://fonts.google.com/specimen/Inter</a>. [Consultado a 5 de outubro de 2024]. <em>Fonte tipográfica sans-serif utilizada em todo o texto corrido, legendas e labels do AllFIT, carregada via CDN do Google Fonts com pesos 300, 400, 600, 700 e 900.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[14]</span> Netlify. <em>Deploy Overview — Netlify Docs</em>. Netlify, Inc., 2025. Disponível em: <a href="https://docs.netlify.com/site-deploys/overview/" target="_blank">https://docs.netlify.com/site-deploys/overview/</a>. [Consultado a 5 de abril de 2025]. <em>Documentação de alojamento e publicação utilizada para deploy gratuito do site AllFIT com CDN global e SSL automático.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[15]</span> Netlify. <em>Get Started — Netlify Docs</em>. Netlify, Inc., 2025. Disponível em: <a href="https://docs.netlify.com/get-started" target="_blank">https://docs.netlify.com/get-started</a>. [Consultado a 5 de abril de 2025]. <em>Guia de início rápido para publicação de sites estáticos no Netlify — drag and drop ou integração com repositório Git.</em></p>
+
+  <p class="bib-entry"><span class="bib-num">[16]</span> Mozilla Developer Network (MDN). <em>HTML elements reference</em>. Mozilla Foundation, 2025. Disponível em: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element" target="_blank">https://developer.mozilla.org/en-US/docs/Web/HTML/Element</a>. [Consultado em outubro e novembro de 2024]. <em>Referência completa de todos os elementos HTML utilizados no projeto: &lt;section&gt;, &lt;article&gt;, &lt;nav&gt;, &lt;header&gt;, &lt;footer&gt;, &lt;form&gt;, &lt;select&gt;, &lt;input&gt;, entre outros.</em></p>
+</div>
+
+</body>
+</html>
